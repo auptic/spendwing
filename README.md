@@ -1,10 +1,10 @@
 # Spendwing
 
-Spendwing is a checkout and agent wallet prototype. The sandbox uses fictional payment methods, sample addresses, and simulated balances. The illustrative verification code appears in the dialog. Sample checkout sends no email and issues no cards or payments. Optional cloud sign-in uses real WorkOS authentication.
+Spendwing is a checkout and agent wallet prototype. The sandbox uses fictional payment methods, sample addresses, and simulated balances. The illustrative verification code appears in the dialog. Sample checkout sends no email and issues no cards or payments. Production sign-in uses GitHub through Convex Auth.
 
-[Try the guest demo](https://auptic.github.io/spendwing/) · [Open the invoice lab](https://auptic.github.io/spendwing/lab/) · [Build Break log](hackathon.md)
+[Live Spendwing](https://spendwing.joshwilliams-research.workers.dev/) · [Synced invoice lab](https://spendwing.joshwilliams-research.workers.dev/lab) · [Try the guest demo](https://auptic.github.io/spendwing/) · [Open the invoice lab](https://auptic.github.io/spendwing/lab/) · [Build Break log](hackathon.md)
 
-The GitHub Pages build runs entirely in your browser. It omits the development backend, AuthKit client and Sentry reporting. Use the local development instructions below for cloud features.
+The GitHub Pages build runs entirely in your browser. It omits the development backend, AuthKit client and Sentry reporting. The Cloudflare site supports both guests and authenticated accounts. Open the wallet or invoice lab to sign in. GitHub requests read-only profile and email access. Cloud workspaces are separate from browser samples.
 
 ## Try the wallet
 
@@ -39,11 +39,13 @@ Each cycle spends synthetic credits, evaluates three candidate match thresholds 
 
 ## Cloud development
 
-Use Node 24 and run `npx convex dev --once --typecheck enable` on the linked development project. Enable managed WorkOS AuthKit for development when authorized. Convex supplies WORKOS_CLIENT_ID to the backend and writes VITE_WORKOS_CLIENT_ID and VITE_CONVEX_URL to .env.local. Restart Vite on port 5173. Use http://localhost:5173 for the configured logout homepage. Both local origins in convex.json use /callback for sign-in.
+The deployed production backend uses the Convex Auth core and GitHub components. Register an OAuth app for each new deployment with an exact callback at `<CONVEX_SITE_URL>/oauth/github/callback`. Configure `AUTH_GITHUB_CLIENT_ID`, `AUTH_GITHUB_CLIENT_SECRET` and the exact frontend origin `SITE_URL` on that Convex deployment. Keep the secret on the backend. Run `npx convex dev --once --typecheck enable` against a development deployment configured for GitHub. Set VITE_CONVEX_URL to that deployment and omit VITE_WORKOS_CLIENT_ID.
+
+The existing WorkOS development instance still runs its earlier backend. Its legacy frontend path is available only in Vite development with VITE_WORKOS_CLIENT_ID configured. Use a separate GitHub development deployment to avoid replacing that instance. Production never uses the development identity provider.
 
 Sign in from the wallet or /lab. Save a change, reload and verify it in a second session with the same identity. Sign out and verify that a different account has an independent workspace. Guest data stays on the device. Cloud queries and mutations use the verified identity. Sample codes cannot grant cloud access. Narration also requires an explicit reviewer allowlist.
 
-Set VITE_SENTRY_DSN for browser and operator diagnostics and SENTRY_DSN separately on Convex for server monitoring. See the partner roadmap for release verification. Keep all private credentials out of VITE_* variables.
+Set VITE_SENTRY_DSN for browser and operator diagnostics and SENTRY_DSN separately on Convex for server monitoring. Set SENTRY_ENVIRONMENT to production before enabling server monitoring in production. The existing five-minute Sentry monitor targets development. See the partner roadmap for release verification. Keep all private credentials out of VITE_* variables.
 
 ## Operator commands
 

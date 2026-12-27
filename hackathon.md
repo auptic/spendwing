@@ -3,22 +3,22 @@
 - **Project:** Spendwing
 - **Event:** Build Break
 - **What it does:** A sandbox wallet reuses saved details across two sample stores and supports agent purchase approvals and budgets.
-- **Live app:** https://auptic.github.io/spendwing/
+- **Live app:** https://spendwing.joshwilliams-research.workers.dev/
 - **Repo:** https://github.com/auptic/spendwing
-- **Frontend:** GitHub Pages, guest mode only
-- **Convex deployment:** development backend deployed
-- **Components:** none
+- **Frontend:** Cloudflare Workers Static Assets and a separate GitHub Pages guest demo
+- **Convex deployment:** https://trustworthy-ant-619.convex.cloud
+- **Components:** @convex-dev/auth (auth, authGithub)
 - **Partner stack:** convex, workos, daytona, treg, composio, mastra, sentry, hedra
 - **Convex features:** schema, indexes, realtime queries, mutations, actions, scheduled jobs, HTTP actions
-- **Auth:** WorkOS AuthKit verified with Convex development, local guest demo
+- **Auth:** Convex Auth with GitHub in production, WorkOS only in the existing development instance
 - **AI models:** kimi-k3, glm-5.3 and elevenlabs-v3 (optional through Hedra)
 - **Started:** 2026-12-27T19:53:35Z
-- **Last updated:** 2026-12-27T22:39:42Z
+- **Last updated:** 2026-12-27T22:53:12Z
 
 ## Partner evidence
 
 - **Convex:** reviewer-owned narration records and scheduled actions (`convex/narrations.ts`), optional wallet and invoice state with revision checks (`src/Checkout.tsx`, `convex/schema.ts`, `convex/myFunctions.ts`, `src/App.tsx`)
-- **WorkOS:** signed-in cloud workspaces and verified backend identities (`src/main.tsx`, `convex/auth.config.ts`, `convex/myFunctions.ts`)
+- **WorkOS:** earlier development sign-in only (`src/main.tsx`). Production uses Convex Auth (`convex/auth.ts`, `convex/users.ts`, `convex/convex.config.ts`).
 - **Daytona:** optional Python validation replay (`scripts/review.mjs`)
 - **Treg:** optional read-only tool search (`scripts/review.mjs`)
 - **Composio:** optional payment tool discovery (`scripts/review.mjs`)
@@ -62,3 +62,7 @@ Prepared a separate guest build for GitHub Pages. Authentication and server moni
 ### 2026-12-27 - Public guest demo and private release checks
 Published the [guest demo](https://auptic.github.io/spendwing/) and verified checkout opens. Saved a cycle in the [invoice lab](https://auptic.github.io/spendwing/lab/) and confirmed it survived reload. The public build uses browser storage. Cloud authentication and monitoring run separately in development.
 Verified two consecutive automatic Sentry checks, one personal test dispatch and a sixth dashboard chart with read-only Hedra catalog latency. The [release workflow](https://github.com/auptic/spendwing/actions/runs/52182278024) uploaded source maps and confirmed the build retained none. A mapped error from that build remains unverified.
+
+### 2026-12-27 - Production sign-in and Sentry verification
+Deployed the Cloudflare app and production Convex Auth with GitHub. Saved an invoice cycle, confirmed guest separation on logout and restored the cycle in a new session. Sample wallet defaults persisted with zero transactions. The anonymous read was denied.
+Verified one [private release test](https://github.com/auptic/spendwing/actions/runs/52183156580) mapped to the original TypeScript and resolved the issue. Test notification receipt was confirmed. The release suite passed 30 tests.
