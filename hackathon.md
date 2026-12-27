@@ -3,9 +3,9 @@
 - **Project:** Spendwing
 - **Event:** Build Break
 - **What it does:** A sandbox wallet reuses saved details across two sample stores and supports agent purchase approvals and budgets.
-- **Live app:** not deployed
+- **Live app:** https://auptic.github.io/spendwing/
 - **Repo:** https://github.com/auptic/spendwing
-- **Frontend:** not deployed
+- **Frontend:** GitHub Pages, guest mode only
 - **Convex deployment:** development backend deployed
 - **Components:** none
 - **Partner stack:** convex, workos, daytona, treg, composio, mastra, sentry, hedra
@@ -13,7 +13,7 @@
 - **Auth:** WorkOS AuthKit verified with Convex development, local guest demo
 - **AI models:** kimi-k3, glm-5.3 and elevenlabs-v3 (optional through Hedra)
 - **Started:** 2026-12-27T19:53:35Z
-- **Last updated:** 2026-12-27T22:31:18Z
+- **Last updated:** 2026-12-27T22:39:42Z
 
 ## Partner evidence
 
@@ -23,7 +23,7 @@
 - **Treg:** optional read-only tool search (`scripts/review.mjs`)
 - **Composio:** optional payment tool discovery (`scripts/review.mjs`)
 - **Mastra:** scores invoice runs and synthetic exception labels locally (`scripts/review.mjs`, `research/model-check.mjs`)
-- **Sentry:** verified development error reporting, action traces, warnings, counts and duration metrics (`src/monitor.ts`, `src/Checkout.tsx`, `src/App.tsx`)
+- **Sentry:** verified development cron checks, private source map upload, provider latency, error reporting, action traces, warnings, counts and duration metrics (`convex/telemetry.ts`, `.github/workflows/sentry-release.yml`, `scripts/provider-observer.mjs`, `src/monitor.ts`, `src/Checkout.tsx`, `src/App.tsx`)
 - **Hedra:** verified catalog and cost estimate, optional synthetic challenges, threshold comparisons, speech estimates and resumable narration (`scripts/hedra.mjs`, `src/Challenge.tsx`)
 
 ## Log
@@ -58,3 +58,7 @@ All 29 tests, lint, Convex type checks and the production build passed. Checkout
 Deployed the Convex development backend with managed WorkOS sign-in. Saved a synthetic cycle, reloaded, signed out and signed back in. Guest and cloud history stayed separate. Anonymous wallet and agent reads were rejected.
 Added peak overdue jobs to the Sentry dashboard. After a startup timeout, ordered the check-in reports and verified a successful automatic run (`convex/telemetry.ts`). All 29 tests passed.
 Prepared a separate guest build for GitHub Pages. Authentication and server monitoring remain development features. No paid generation or hackathon submission.
+
+### 2026-12-27 - Public guest demo and private release checks
+Published the [guest demo](https://auptic.github.io/spendwing/) and verified checkout opens. Saved a cycle in the [invoice lab](https://auptic.github.io/spendwing/lab/) and confirmed it survived reload. The public build uses browser storage. Cloud authentication and monitoring run separately in development.
+Verified two consecutive automatic Sentry checks, one personal test dispatch and a sixth dashboard chart with read-only Hedra catalog latency. The [release workflow](https://github.com/auptic/spendwing/actions/runs/52182278024) uploaded source maps and confirmed the build retained none. A mapped error from that build remains unverified.
