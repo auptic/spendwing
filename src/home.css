@@ -1,0 +1,442 @@
+.landing {
+  --paper: #f8f7f2;
+  --ink: #181815;
+  --accent: #fa5018;
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px "Inter Variable",
+    Arial,
+    sans-serif;
+  min-height: 100vh;
+  letter-spacing: -0.025em;
+}
+html:has(.landing) {
+  scroll-behavior: smooth;
+  background: #f8f7f2;
+}
+.landing :is(h1, h2, h3, p, button, a, small, select, i, label) {
+  all: unset;
+  box-sizing: border-box;
+}
+.landing :is(button, a, select, summary) {
+  cursor: pointer;
+}
+.landing :is(button, a, select, summary):focus-visible {
+  outline: 3px solid #fc6027;
+  outline-offset: 4px;
+}
+.landing :is(button, a, .eyebrow, .links, .actions, .top, .flex, .end) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 530;
+}
+.landing .bound {
+  width: min(87%, 1290px);
+  margin: auto;
+}
+.landing :is(.flex, .top, .end) {
+  display: flex;
+  justify-content: space-between;
+}
+.landing .brand {
+  font-size: 29px;
+  letter-spacing: -1.7px;
+  font-weight: 700;
+  gap: 6px;
+}
+.landing .brand svg {
+  width: 41px;
+  height: 41px;
+  stroke-width: 2.6;
+}
+.landing .top {
+  height: 92px;
+  font-size: 14px;
+}
+.landing .links {
+  gap: 36px;
+}
+.landing .links a {
+  gap: 4px;
+}
+.landing .links a:hover,
+.landing .under:hover {
+  color: #d73d09;
+}
+.landing button,
+.landing .actions a {
+  justify-content: center;
+  border-radius: 50px;
+  padding: 12px 20px;
+  transition: background 0.18s;
+}
+.landing .dark {
+  background: var(--ink);
+  color: white;
+}
+.landing .dark:hover {
+  background: #383834;
+}
+.landing .hero {
+  display: grid;
+  grid-template-columns: 49% 51%;
+  align-items: center;
+  min-height: min(51vw, 745px);
+  padding: 2.7vw 0 5vw;
+}
+.landing .visual {
+  position: relative;
+}
+.landing .art {
+  display: block;
+  width: 112%;
+  margin-left: -6%;
+  overflow: visible;
+}
+.landing .eyebrow,
+.landing small {
+  font:
+    12px ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: 0.06em;
+}
+.landing .eyebrow {
+  text-transform: uppercase;
+}
+.landing i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.landing h1,
+.landing h2,
+.landing h3,
+.landing p {
+  display: block;
+}
+.landing h1 {
+  font-size: clamp(62px, 7.6vw, 115px);
+  line-height: 0.95;
+  font-weight: 610;
+  letter-spacing: -0.071em;
+  margin: 26px 0 24px;
+}
+.landing h1 span {
+  color: var(--accent);
+}
+.landing p {
+  font-size: clamp(17px, 1.48vw, 22px);
+  line-height: 1.48;
+  color: #55554f;
+  max-width: 24em;
+}
+.landing .actions {
+  margin-top: 32px;
+  gap: 12px;
+}
+.landing .actions > * {
+  padding: 16px 24px;
+}
+.landing .actions a {
+  border: 1px solid #c9c8bf;
+}
+.landing .actions a:hover,
+.landing dialog button:not(.dark):hover {
+  background: #e8e7df;
+}
+.landing .skills {
+  background: #eeede6;
+  border-block: 1px solid #deddd5;
+}
+.landing .skillgrid {
+  display: grid;
+  grid-template-columns: 45% 49%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 76px 0;
+}
+.landing h2 {
+  font-size: clamp(36px, 4vw, 62px);
+  letter-spacing: -0.065em;
+  font-weight: 600;
+  line-height: 1.06;
+  margin: 20px 0;
+}
+.landing .skillgrid p,
+.landing .steps p {
+  font-size: 17px;
+}
+.landing code {
+  font-size: 0.86em;
+  color: #98340c;
+}
+.landing .under {
+  border-bottom: 1px solid;
+  padding: 0 0 4px;
+  margin-top: 23px;
+}
+.landing .terminal {
+  background: #20211e;
+  color: #fff;
+  padding: 22px 26px;
+  border-radius: 18px;
+  box-shadow: 0 12px 25px #36280c14;
+}
+.landing .terminal button {
+  font-size: 14px;
+  padding: 10px 14px;
+  color: #cccac1;
+}
+.landing .terminal button:hover,
+.landing .terminal button[aria-pressed="true"] {
+  background: #3b3b37;
+  color: white;
+}
+.landing .terminal small {
+  color: #b5b3aa;
+  font-size: 11px;
+}
+.landing .prompt {
+  display: flex;
+  gap: 12px;
+  font:
+    15px/1.65 Menlo,
+    monospace;
+  color: #f8f6f0;
+  margin: 24px 0;
+}
+.landing .prompt span {
+  color: #ff713e;
+}
+.landing .how {
+  padding: 96px 0;
+}
+.landing .steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 46px;
+  margin: 50px 0 10px;
+}
+.landing .steps svg {
+  color: var(--accent);
+}
+.landing h3 {
+  font-size: 23px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+.landing .end {
+  border-top: 1px solid #ccc;
+  padding: 30px 0;
+}
+.landing dialog {
+  color: inherit;
+  background: var(--paper);
+  width: min(430px, 93%);
+  border: 0;
+  border-radius: 25px;
+  padding: 26px;
+  max-height: 92dvh;
+  box-shadow: 0 18px 80px #0003;
+}
+.landing dialog::backdrop {
+  background: #17161380;
+  backdrop-filter: blur(6px);
+}
+.landing dialog .brand {
+  font-size: 22px;
+}
+.landing dialog .brand svg {
+  width: 30px;
+}
+.landing dialog .eyebrow {
+  margin-top: 22px;
+}
+.landing dialog h2 {
+  font-size: 31px;
+  margin: 10px 0 4px;
+}
+.landing dialog p,
+.landing dialog small {
+  font:
+    14px/1.5 "Inter Variable",
+    sans-serif;
+  color: #605e55;
+  letter-spacing: -0.02em;
+}
+.landing dialog .amount {
+  font-size: 48px;
+  letter-spacing: -0.06em;
+  margin: 14px 0;
+}
+.landing dialog button,
+.landing select {
+  font-size: 14px;
+  padding: 10px 13px;
+}
+.landing dialog .line {
+  border-top: 1px solid #deded7;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.landing .reason {
+  background: #edece4;
+  padding: 14px;
+  display: flex;
+  gap: 10px;
+  border-radius: 13px;
+  font-size: 15px;
+}
+.landing .reason svg {
+  flex-shrink: 0;
+}
+.landing .reason p {
+  margin-top: 5px;
+}
+.landing .controls {
+  margin: 16px 0;
+}
+.landing .controls button {
+  border: 1px solid #ccc;
+  padding: 14px 18px;
+}
+.landing .controls .dark {
+  flex: 1;
+}
+.landing button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.landing .choices,
+.landing details {
+  font-size: 14px;
+  margin: 18px 0;
+}
+.landing .choices div {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.landing .choices button {
+  border: 1px solid #ccc;
+}
+@media (max-width: 950px) {
+  .landing .bound {
+    width: 90%;
+  }
+  .landing .actions > * {
+    font-size: 14px;
+    padding: 13px 16px;
+  }
+  .landing .links {
+    gap: 14px;
+  }
+  .landing .hero {
+    padding: 50px 0 65px;
+  }
+  .landing .skillgrid {
+    grid-template-columns: 42% 54%;
+  }
+}
+@media (max-width: 760px) {
+  .landing .links {
+    display: none;
+  }
+  .landing .top {
+    height: 70px;
+  }
+  .landing .brand {
+    font-size: 24px;
+  }
+  .landing .top button {
+    font-size: 13px;
+    padding: 11px 15px;
+  }
+  .landing .hero,
+  .landing .skillgrid,
+  .landing .steps {
+    grid-template-columns: 1fr;
+  }
+  .landing .hero {
+    padding: 38px 0 16px;
+  }
+  .landing h1 {
+    font-size: min(15.7vw, 90px);
+    margin: 18px 0;
+  }
+  .landing .art {
+    width: 98%;
+    max-width: 500px;
+    margin: 12px auto;
+  }
+  .landing .actions {
+    margin-top: 20px;
+    gap: 7px;
+  }
+  .landing .actions > * {
+    padding: 14px 13px;
+    font-size: 13px;
+  }
+  .landing .skillgrid,
+  .landing .how {
+    padding: 48px 0;
+    gap: 30px;
+  }
+  .landing .terminal {
+    padding: 18px;
+  }
+  .landing .terminal button {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .landing .end small {
+    max-width: 150px;
+    text-align: right;
+  }
+  .landing .steps {
+    gap: 24px;
+  }
+  .landing .prompt {
+    font-size: 13px;
+  }
+  .landing .eyebrow {
+    font-size: 11px;
+  }
+  .landing .terminal small {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landing) {
+    scroll-behavior: auto;
+  }
+}
+.landing dialog .brand {
+  display: flex;
+  align-items: center;
+}
+.landing select {
+  appearance: auto;
+  background: #eeede6;
+  border-radius: 10px;
+}
+.landing .history {
+  display: flex;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.landing .connecting {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 20px;
+  background: #242420;
+  color: white;
+  border-radius: 20px;
+}

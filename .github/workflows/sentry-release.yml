@@ -1,0 +1,29 @@
+name: Spendwing private source maps
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-and-upload:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: sentry-release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint && npm test
+      - run: npm run build
+        env:
+          VITE_SENTRY_RELEASE: spendwing@${{ github.sha }}
+          VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
+          VITE_CONVEX_URL: ${{ vars.VITE_CONVEX_URL }}
+          VITE_WORKOS_CLIENT_ID: ${{ vars.VITE_WORKOS_CLIENT_ID }}
+          SPENDWING_UPLOAD_MAPS: 'true'
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      - run: test -z "$(find dist -name '*.map' -print -quit)"

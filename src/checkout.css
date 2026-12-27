@@ -1,0 +1,166 @@
+.landing dialog.sw {
+  width: min(465px, 95%);
+  padding: 25px;
+  overscroll-behavior: contain;
+}
+.sw fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sw .demo {
+  font-size: 12px;
+  color: #7c3b1a;
+  background: #ffebd7;
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin: 14px 0 22px;
+}
+.sw .summary,
+.sw .receipt,
+.sw .product,
+.sw .details {
+  background: #eeede6;
+  border-radius: 15px;
+  padding: 16px;
+  margin: 17px 0;
+}
+.sw .product,
+.sw .default,
+.landing .sw .remember {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sw .product svg {
+  box-sizing: content-box;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+}
+.sw .details .flex {
+  font-size: 14px;
+  gap: 12px;
+}
+.sw .details .flex + .flex {
+  padding-top: 14px;
+  border-top: 1px solid #d9d8d0;
+  margin-top: 10px;
+}
+.sw .details svg {
+  flex-shrink: 0;
+}
+.sw .details span {
+  flex: 1;
+}
+.landing .sw .full,
+.landing .sw .store {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin: 12px 0;
+  padding: 14px;
+}
+.landing .sw .store {
+  justify-content: space-between;
+  border: 1px solid #dad8cd;
+  border-radius: 12px;
+}
+.landing .sw h3 {
+  margin: 22px 0 10px;
+  font-size: 18px;
+}
+.landing .sw h2 {
+  margin-bottom: 10px;
+}
+.landing .sw .field {
+  display: block;
+  font-size: 14px;
+  margin: 18px 0 12px;
+}
+.landing .sw .field select,
+.sw .field input {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #ccc9bc;
+  background: white;
+  color: #181815;
+  border-radius: 12px;
+  display: block;
+  margin-top: 6px;
+  padding: 14px;
+  font-size: 16px;
+}
+.sw .field input,
+.sw .code {
+  letter-spacing: 0.25em;
+  font: 600 22px monospace;
+}
+.landing .sw .remember {
+  font-size: 14px;
+  margin-bottom: 20px;
+  gap: 6px;
+}
+.sw input {
+  accent-color: #161615;
+}
+.sw .settings {
+  margin-top: 22px;
+}
+.sw .settings .line {
+  margin-top: 8px;
+}
+.sw .settings .line div {
+  flex-shrink: 0;
+}
+.sw .default {
+  gap: 3px;
+  color: #196649;
+  font-size: 12px;
+}
+.landing .sw .account {
+  margin-top: 20px;
+  font-size: 13px;
+  border-top: 1px solid #dddacf;
+  padding-top: 14px;
+}
+.landing .sw button:not(.dark) {
+  padding: 8px;
+  color: #44423b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.landing .sw .store,
+.landing .sw button[aria-label="Close"] {
+  text-decoration: none;
+}
+.landing .sw [role="alert"] {
+  color: #a42b12;
+}
+.landing .sw .receipt small {
+  font-size: 12px;
+}
+.landing .sw .receipt p {
+  margin: 4px 0;
+}
+@media (max-width: 500px) {
+  .landing dialog.sw {
+    padding: 17px;
+  }
+  .landing .brand {
+    font-size: 21px;
+  }
+  .landing .brand svg {
+    width: 31px;
+  }
+  .landing .sw .account button {
+    font-size: 12px;
+  }
+  .landing .top button {
+    padding: 10px 12px;
+  }
+  .landing .sw .line {
+    font-size: 13px;
+  }
+}

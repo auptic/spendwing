@@ -1,0 +1,5 @@
+{
+ "compute":{"vendor":"Daytona","item":"Sandbox compute","cents":1200},
+ "search":{"vendor":"Treg","item":"Search credits","cents":800},
+ "inference":{"vendor":"Hedra","item":"Inference credits","cents":3600}
+}
