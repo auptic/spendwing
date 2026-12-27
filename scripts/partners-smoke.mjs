@@ -25,6 +25,22 @@ try {
     await page.getByText("Run cycle", { exact: true }).click();
     await page.getByRole("button", { name: "Integrations" }).click();
     await page.getByText("Decision briefing", { exact: true }).waitFor();
+    const shift = page.getByRole("slider", { name: "Score shift" });
+    const trial = page.getByRole("slider", { name: "Trial threshold" });
+    await shift.press("End");
+    await trial.press("Home");
+    assert.equal(
+      await page
+        .locator(".drift tbody tr")
+        .last()
+        .locator("td")
+        .last()
+        .innerText(),
+      "0",
+    );
+    await page.getByText("Reset preview").click();
+    assert.equal(await shift.inputValue(), "10");
+    assert.equal(await trial.inputValue(), String(simulate(6).threshold));
     await page.getByText("Walk through held invoices").click();
     await page.getByText("Above payment cap", { exact: true }).waitFor();
     await page.getByText("Next hold", { exact: true }).click();

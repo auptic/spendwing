@@ -547,3 +547,85 @@ select + button {
   color: var(--soft);
   font-size: 14px;
 }
+.drift {
+  border-block: 1px solid var(--line);
+  padding: 22px 0;
+  margin-bottom: 18px;
+}
+.drift small,
+.drift label b,
+.drift tbody tr:last-child {
+  color: var(--mint);
+}
+.drift h2 {
+  margin: 8px 0;
+}
+.drift p,
+.drift-axis {
+  color: var(--soft);
+  line-height: 1.6;
+}
+.drift-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+.drift label b {
+  float: right;
+}
+.drift input {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 6px 0;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+.drift-bars {
+  display: flex;
+  height: 110px;
+  gap: 4px;
+  margin: 16px 0 5px;
+}
+.drift-bars > div {
+  flex: 1;
+  background: #222731;
+  display: flex;
+  align-items: end;
+}
+.drift-bars > div > div {
+  background: #397970;
+  width: 100%;
+}
+.drift-bars .selected {
+  outline: 1px solid var(--mint);
+}
+.drift-bars .selected div {
+  background: var(--mint);
+}
+.drift-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.drift table {
+  width: 100%;
+  font-size: clamp(12px, 2vw, 15px);
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+  margin-top: 14px;
+}
+.drift th,
+.drift td {
+  padding: 9px 3px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.drift th:first-child {
+  text-align: left;
+}
+.drift label {
+  display: block;
+  border: 0;
+  padding: 0;
+}

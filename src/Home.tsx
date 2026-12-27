@@ -1,5 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
+  CirclePlay,
+  X,
   ArrowRight,
   ArrowUpRight,
   Check,
@@ -84,6 +86,62 @@ function Skills() {
     </section>
   );
 }
+function ProductFilm() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
+  const film = import.meta.env.BASE_URL + "spendwing";
+  return (
+    <>
+      <button
+        className="watch-film"
+        aria-haspopup="dialog"
+        onClick={() => {
+          dialog.current?.showModal();
+          void player.current?.play().catch(() => {
+            // Native controls remain available when autoplay is blocked.
+          });
+        }}
+      >
+        <CirclePlay size={21} /> Watch the film
+      </button>
+      <dialog
+        className="product-film"
+        ref={dialog}
+        aria-label="Spendwing shopping concept"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        onClose={() => player.current?.pause()}
+      >
+        <div className="flex">
+          <small>Shopping concept · Simulated purchase</small>
+          <button
+            aria-label="Close film"
+            onClick={() => dialog.current?.close()}
+          >
+            <X size={20} />
+          </button>
+        </div>
+        <video
+          ref={player}
+          controls
+          playsInline
+          preload="none"
+          poster={film + ".jpg"}
+          src={film + ".mp4"}
+        >
+          <track
+            kind="captions"
+            srcLang="en"
+            label="English"
+            src={film + ".vtt"}
+          />
+        </video>
+      </dialog>
+    </>
+  );
+}
+
 export default function Home() {
   const [hash, update] = useState(location.hash);
   useEffect(() => {
@@ -135,6 +193,7 @@ export default function Home() {
                 Try agent pay
               </a>
             </div>
+            <ProductFilm />
           </div>
           <div className="visual">
             <WalletArt />

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <link rel="icon" href="data:," />
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Spendwing · Pilot economics</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f7f6f1;
+      color: #20211c;
+      font: 16px/1.45 system-ui;
+      margin: auto;
+      max-width: 1090px;
+      padding: 4vw;
+    }
+    header,
+    footer,
+    .line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header b {
+      font-size: 24px;
+      letter-spacing: -1px;
+    }
+    small,
+    summary,
+    p {
+      color: #55564e;
+    }
+    header small {
+      background: #ffe1cd;
+      padding: 7px 12px;
+      border-radius: 20px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 62px);
+      letter-spacing: -0.06em;
+      line-height: 1;
+      margin-bottom: 0;
+    }
+    h2 {
+      letter-spacing: -0.04em;
+      margin-top: 0;
+    }
+    main {
+      margin: 2em 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    section {
+      border: 1px solid #deded8;
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+    }
+    section + section {
+      background: #1d201d;
+      color: white;
+    }
+    section + section p {
+      color: #ccc;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 14px;
+    }
+    input,
+    button {
+      border-radius: 9px;
+      border: 1px solid #d8d8d2;
+      font: inherit;
+      padding: 8px;
+      background: #f7f6f1;
+    }
+    input {
+      width: 100px;
+      text-align: right;
+    }
+    button,
+    summary {
+      cursor: pointer;
+    }
+    strong {
+      font-size: clamp(34px, 4.6vw, 58px);
+      letter-spacing: -0.06em;
+      color: #ff894f;
+      overflow-wrap: anywhere;
+    }
+    .line {
+      padding: 14px 0;
+      border-top: 1px solid #454743;
+      font-size: 15px;
+    }
+    .line b {
+      font-variant-numeric: tabular-nums;
+    }
+    footer {
+      margin-top: 24px;
+    }
+    a {
+      color: inherit;
+    }
+    summary {
+      font-weight: bold;
+    }
+    @media (max-width: 760px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 18px;
+      }
+    }
+  </style>
+  <header>
+    <b>◢ Spendwing</b><small>Illustrative figures · No live data</small>
+  </header>
+  <h1>What is a successful task worth?</h1>
+  <p>
+    Compare a month of paid agent work with a proposed pilot at the same volume
+    and acceptance rate. Replace the examples with actual costs. Nothing leaves
+    this page.
+  </p>
+  <main>
+    <section>
+      <h2>Pilot assumptions</h2>
+      <form id="inputs"></form>
+    </section>
+    <section aria-live="polite">
+      <h2>Monthly net benefit</h2>
+      <strong id="net"></strong>
+      <p id="description"></p>
+      <div id="results"></div>
+    </section>
+  </main>
+  <details>
+    <summary>Calculation and evidence needed</summary>
+    <p>
+      Each task can involve several calls. Allocate all vendor, model and
+      compute charges, including retries, across all tasks. Identify recoverable
+      charges from receipts and manual review. Exclude costs already refunded.
+      Time saved represents capacity and only becomes cash savings if labor
+      expense falls. Set labor cost to zero for a cash-only view.
+    </p>
+    <p>
+      Net benefit equals avoided spend plus the value of saved review time minus
+      added inference costs and subscription price. Cost per accepted result
+      includes failed attempts, review labor and the proposed fee. No revenue
+      uplift is assumed. Validate comparable acceptance rates, review quality,
+      and task difficulty before interpreting the result.
+    </p>
+  </details>
+  <footer>
+    <button id="reset">Restore example</button
+    ><small
+      >USD · All assumptions editable ·
+      <a href="./brief.md">Research notes</a></small
+    >
+  </footer>
+  <script>
+    const defs = [
+      ["Monthly tasks", 10000, 1, 1e8, 1],
+      ["Accepted tasks (%)", 80, 0, 100, 0.1],
+      ["Average direct cost per task ($)", 1, 0, 1e6, 0.01],
+      ["Avoidable share of direct spend (%)", 6, 0, 100, 0.1],
+      ["Share of waste actually prevented (%)", 50, 0, 100, 0.1],
+      ["Tasks needing review (%)", 5, 0, 100, 0.1],
+      ["Minutes per review today", 5, 0, 1440, 0.1],
+      ["Minutes per review in pilot", 3, 0, 1440, 0.1],
+      ["Loaded hourly labor ($)", 45, 0, 1e5, 0.01],
+      ["Added model cost per task ($)", 0.02, 0, 1e4, 0.001],
+      ["Monthly subscription ($)", 299, 0, 1e7, 0.01],
+    ];
+    const el = (id) => document.getElementById(id),
+      form = el("inputs");
+    form.innerHTML = defs
+      .map(
+        ([label, v, min, max, step]) =>
+          "<label>" +
+          label +
+          '<input type="number" required min="' +
+          min +
+          '" max="' +
+          max +
+          '" step="' +
+          step +
+          '" value="' +
+          v +
+          '"></label>',
+      )
+      .join("");
+    const usd = (n) =>
+      n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+    function render() {
+      if (!form.checkValidity()) {
+        el("net").textContent = "—";
+        el("description").textContent = "Check the highlighted fields.";
+        el("results").replaceChildren();
+        return;
+      }
+      const [n, a, c, w, f, r, t, u, h, m, s] = [...form.elements].map(
+        (x) => x.valueAsNumber,
+      );
+      const avoided = (n * c * w * f) / 10000,
+        hours = (n * r * (t - u)) / 6000,
+        benefit = avoided + hours * h - n * m,
+        base = n * c + (n * r * t * h) / 6000,
+        accepted = (n * a) / 100;
+      el("net").textContent = usd(benefit - s);
+      el("description").textContent =
+        "Includes " +
+        hours.toFixed(1) +
+        " review hours saved. With labor excluded, the net cash impact is " +
+        usd(avoided - n * m - s) +
+        ".";
+      el("results").innerHTML = [
+        ["Avoided charges", usd(avoided)],
+        ["Value of review time saved", usd(hours * h)],
+        ["Added inference expense", usd(n * m)],
+        [
+          "Break-even monthly fee",
+          benefit < 0 ? "No nonnegative fee" : usd(benefit),
+        ],
+        ["Accepted results", accepted.toLocaleString()],
+        [
+          "Cost per accepted result today",
+          accepted ? usd(base / accepted) : "Undefined",
+        ],
+        [
+          "Cost per accepted result in pilot",
+          accepted ? usd((base - benefit + s) / accepted) : "Undefined",
+        ],
+      ]
+        .map(
+          ([k, v]) =>
+            '<div class="line"><span>' + k + "</span><b>" + v + "</b></div>",
+        )
+        .join("");
+    }
+    form.oninput = render;
+    form.onsubmit = (e) => e.preventDefault();
+    el("reset").onclick = () => {
+      form.reset();
+      render();
+    };
+    render();
+  </script>
+</html>

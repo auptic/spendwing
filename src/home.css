@@ -440,3 +440,38 @@ html:has(.landing) {
   color: white;
   border-radius: 20px;
 }
+
+.landing button.watch-film {
+  display: flex;
+  margin-top: 18px;
+  padding: 8px 0;
+  font-size: 15px;
+}
+.landing .watch-film svg,
+.landing .watch-film:hover {
+  color: #cf400f;
+}
+.landing dialog.product-film {
+  width: min(1040px, 95vw);
+  padding: 0;
+  background: #131315;
+  color: white;
+  border-radius: 16px;
+}
+.landing .product-film .flex {
+  padding: 6px 8px 6px 20px;
+}
+.landing .product-film small {
+  color: #efeee9;
+  font-size: 13px;
+}
+.landing dialog.product-film button:hover {
+  background: #38383b;
+}
+.product-film video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 78dvh;
+  background: black;
+}

@@ -6,6 +6,12 @@ Spendwing is a checkout and agent wallet prototype. The sandbox uses fictional p
 
 The GitHub Pages build runs entirely in your browser. It omits the development backend, AuthKit client and Sentry reporting. The Cloudflare site supports both guests and authenticated accounts. Open the wallet or invoice lab to sign in. GitHub requests read-only profile and email access. Cloud workspaces are separate from browser samples.
 
+## Two-minute judge walkthrough
+
+1. Open the [guest demo](https://auptic.github.io/spendwing/) without signing in. Choose **Watch the film** for the captioned introduction or **Try checkout** to buy the sample notebook. Switch stores to see the wallet reuse your choices.
+2. Open the [guest invoice lab](https://auptic.github.io/spendwing/lab/) and select **Integrations → What if invoice scores drift?** Set the threshold to 74 and move the score shift from 0 to +10. Watch false approvals rise from zero to nine. The [benchmark guide](STACK_SHOWCASE.md) explains how to reproduce the results.
+3. To test cross-session saving with Convex, use the [Cloudflare app](https://spendwing.joshwilliams-research.workers.dev/) and sign in with GitHub.
+
 ## Try the wallet
 
 Use Node 24, run `npm ci` and `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`, then visit http://127.0.0.1:5173/.
@@ -37,6 +43,10 @@ Open /lab for the separate invoice approval simulation. The demo begins with fiv
 
 Each cycle spends synthetic credits, evaluates three candidate match thresholds on generated labels, and accepts a change only if validation improves. A win expands the next search step. A rejection shrinks it. The validation set is reused, so this score measures tuning on the simulation only. The agent cannot change the spending limits, duplicate rule, or evaluator. At most 100 cycles run. The ledger is reconstructed deterministically. It is not a financial system of record.
 
+### Score drift stress test
+
+Open Integrations to compare the learned rule with a trial threshold across 2,121 scenarios. [Follow the demo and reproduce the benchmark](STACK_SHOWCASE.md). Run `node scripts/review.mjs drift run.json` for local Mastra scoring or `node scripts/review.mjs replay-local run.json` for the Python 3 cross-check.
+
 ## Cloud development
 
 The deployed production backend uses the Convex Auth core and GitHub components. Register an OAuth app for each new deployment with an exact callback at `<CONVEX_SITE_URL>/oauth/github/callback`. Configure `AUTH_GITHUB_CLIENT_ID`, `AUTH_GITHUB_CLIENT_SECRET` and the exact frontend origin `SITE_URL` on that Convex deployment. Keep the secret on the backend. Run `npx convex dev --once --typecheck enable` against a development deployment configured for GitHub. Set VITE_CONVEX_URL to that deployment and omit VITE_WORKOS_CLIENT_ID.
@@ -55,7 +65,7 @@ Use Node 24 and supply credentials through the operator shell or ignored .env.op
 - `npm run review -- catalog` searches the public Treg catalog for OCR tools. No purchase.
 - `npm run review -- tools` lists Stripe tool metadata through Composio using COMPOSIO_API_KEY.
 - `npm run review -- payment run.json` creates a test PaymentIntent for the last approved cycle only if it is the final row. Requires STRIPE_TEST_KEY with test PaymentIntent write access. Equivalent runs reuse the same idempotency key. This models a charge with a test card, not a vendor payout. No fulfillment.
-- `npm run review -- replay run.json` uses DAYTONA_API_KEY to provision an ephemeral Python sandbox and verify the last score. May incur compute charges.
+- `npm run review -- replay run.json` uses DAYTONA_API_KEY to provision an ephemeral Python sandbox and verify both error counts across all 2,121 scenarios and the last score. May incur compute charges.
 - `npm run review -- critique run.json` uses HEDRA_API_KEY for a model suggestion based on aggregate metrics only. May incur inference charges. Suggestions never execute.
 
 Run `npm test`, `npm run lint` and `npm run build` for verification.

@@ -1,3 +1,4 @@
+import { DriftLab } from "./DriftLab";
 import { ReviewLab } from "./ReviewLab";
 import { Brief } from "./Brief";
 import { Challenge } from "./Challenge";
@@ -112,8 +113,8 @@ const adapters = [
   ["Convex", "Optional realtime state and version checks", "VITE_CONVEX_URL"],
   [
     "Mastra",
-    "Local scoring of exported decisions",
-    "npm run review -- score run.json",
+    "Verify 21 score shifts locally",
+    "npm run review -- drift run.json",
   ],
   ["Treg", "Read-only tool catalog lookup", "npm run review -- catalog"],
   ["Composio", "Discover available Stripe tools", "npm run review -- tools"],
@@ -124,7 +125,7 @@ const adapters = [
   ],
   [
     "Daytona",
-    "Replay validation in an isolated sandbox",
+    "Verify all 2,121 scenarios in Python",
     "npm run review -- replay run.json",
   ],
   [
@@ -357,6 +358,7 @@ export default function App({
               Optional commands run separately from the simulation. See README
               for required keys and potential provider charges.
             </p>
+            <DriftLab key={"drift" + revision} threshold={run.threshold} />
             <Brief key={"brief" + revision} run={run} />
             <ReviewLab key={"review" + revision} run={run} />
             <Challenge key={revision} run={run} />

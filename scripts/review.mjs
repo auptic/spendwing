@@ -1,3 +1,4 @@
+import { scoreDrift, pythonReplay, verifyReplay } from "./drift.mjs";
 // Operator-only commands. Never expose service credentials to the browser.
 import { readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
@@ -53,6 +54,8 @@ async function review() {
       return hedra.narrate(run);
     case "compare":
       return compareFiles(process.argv.slice(4), run.threshold);
+    case "drift":
+      return JSON.stringify(await scoreDrift(run.threshold), null, 2);
     case "score": {
       const { createScorer } = await import("@mastra/core/evals");
       const scorer = createScorer({
@@ -108,6 +111,14 @@ async function review() {
         amount: result.amount,
       };
     }
+    case "replay-local": {
+      const { execFileSync } = await import("node:child_process");
+      const result = execFileSync("python3", ["-c", pythonReplay()], {
+        encoding: "utf8",
+        timeout: 10000,
+      });
+      return verifyReplay({ exitCode: 0, result }, run);
+    }
     case "replay": {
       const { Daytona } = await import("@daytonaio/sdk");
       const client = new Daytona({ apiKey: required("DAYTONA_API_KEY") });
@@ -118,17 +129,8 @@ async function review() {
         autoStopInterval: 2,
       });
       try {
-        const input = rows.map((r) => [r.match, Number(r.verified)]);
-        const reply = await box.process.codeRun(
-          "rows=" +
-            JSON.stringify(input) +
-            "\nprint(sum((m >= " +
-            run.threshold +
-            ") == bool(v) for m,v in rows))",
-        );
-        if (reply.exitCode !== 0 || Number(reply.result.trim()) !== run.score)
-          throw Error("Independent replay failed");
-        return { accuracy: run.score };
+        const reply = await box.process.codeRun(pythonReplay());
+        return verifyReplay(reply, run);
       } finally {
         await client.delete(box);
       }
