@@ -112,7 +112,11 @@ export function Checkout(props: Request) {
         <>
           {cloud.login && (
             <>
-              <button onClick={cloud.login}>Sign in to sync your wallet</button>
+              <button onClick={cloud.login}>
+                {import.meta.env.DEV && import.meta.env.VITE_WORKOS_CLIENT_ID
+                  ? "Sign in to sync your wallet"
+                  : "Sign in with GitHub"}
+              </button>
               <p>Or use a separate sample wallet on this device.</p>
             </>
           )}

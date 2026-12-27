@@ -1,4 +1,4 @@
-import { test, expect } from "vitest";
+import { test, expect, vi } from "vitest";
 import { convexTest } from "convex-test";
 import schema from "../convex/schema";
 import { api } from "../convex/_generated/api";
@@ -93,3 +93,12 @@ test("Convex wallet independently rejects over-limit, stale, and duplicate appro
   expect(await t.mutation(review, { ...args, revision: 2 })).toBe(false);
   expect((await t.query(api.myFunctions.wallet, {})).history).toHaveLength(1);
 });
+
+// Only unit fixtures use synthetic principals. See sessions.test.ts for component checks.
+vi.mock("@convex-dev/auth/server", () => ({
+  getAuthUserId: async (ctx: {
+    auth: {
+      getUserIdentity: () => Promise<{ tokenIdentifier: string } | null>;
+    };
+  }) => (await ctx.auth.getUserIdentity())?.tokenIdentifier ?? null,
+}));

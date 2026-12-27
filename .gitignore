@@ -33,3 +33,6 @@ dist-ssr
 /brief-*.wav
 /challenge.json
 /run.json
+
+/.wrangler/
+.dev.vars*

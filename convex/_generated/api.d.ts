@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as auth from "../auth.js";
 import type * as crons from "../crons.js";
 import type * as engine from "../engine.js";
 import type * as health from "../health.js";
@@ -15,6 +16,7 @@ import type * as http from "../http.js";
 import type * as myFunctions from "../myFunctions.js";
 import type * as narrations from "../narrations.js";
 import type * as telemetry from "../telemetry.js";
+import type * as users from "../users.js";
 
 import type {
   ApiFromModules,
@@ -23,6 +25,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  auth: typeof auth;
   crons: typeof crons;
   engine: typeof engine;
   health: typeof health;
@@ -30,6 +33,7 @@ declare const fullApi: ApiFromModules<{
   myFunctions: typeof myFunctions;
   narrations: typeof narrations;
   telemetry: typeof telemetry;
+  users: typeof users;
 }>;
 
 /**
@@ -58,4 +62,7 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  auth: import("@convex-dev/auth/_generated/component.js").ComponentApi<"auth">;
+  authGithub: import("@convex-dev/auth/components/github/_generated/component.js").ComponentApi<"authGithub">;
+};

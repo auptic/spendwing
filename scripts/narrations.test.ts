@@ -5,15 +5,20 @@ import schema from "../convex/schema";
 import { standard } from "../convex/engine";
 const service = api.narrations;
 const input = { count: 8, policy: standard };
-const setup = () => {
+const setup = async () => {
   vi.useFakeTimers();
-  vi.stubEnv("HEDRA_REVIEWERS", "tenant|a,tenant|b");
+
   vi.stubEnv("HEDRA_API_KEY", "mock");
   vi.stubEnv("HEDRA_VOICE_ID", "catalog");
   vi.stubEnv("HEDRA_DAILY_USD", "0.03");
   const t = convexTest(schema, import.meta.glob("../convex/**/*.ts"));
-  const a = t.withIdentity({ tokenIdentifier: "tenant|a" });
-  const b = t.withIdentity({ tokenIdentifier: "tenant|b" });
+  const ids = await t.run(async (ctx) => [
+    await ctx.db.insert("users", {}),
+    await ctx.db.insert("users", {}),
+  ]);
+  vi.stubEnv("HEDRA_REVIEWERS", ids.join(","));
+  const a = t.withIdentity({ tokenIdentifier: ids[0] });
+  const b = t.withIdentity({ tokenIdentifier: ids[1] });
   const fetch = vi.fn(async (url: string) =>
     Response.json(
       url.endsWith("/estimate")
@@ -39,7 +44,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 test("no anonymous generation, invalid runs, disabled spending or tampered prices", async () => {
-  const { t, a, fetch } = setup();
+  const { t, a, fetch } = await setup();
   await expect(t.action(service.quote, input)).rejects.toThrow();
   await expect(
     a.action(service.quote, { ...input, count: 0 }),
@@ -55,7 +60,7 @@ test("no anonymous generation, invalid runs, disabled spending or tampered price
   ).rejects.toThrow();
 });
 test("concurrent confirmations queue one job, reconcile cost, enforce ownership and expire playback", async () => {
-  const { t, a, b, fetch } = setup();
+  const { t, a, b, fetch } = await setup();
   const args = { ...input, ...(await a.action(service.quote, input)) };
   const [id, other] = await Promise.all([
     a.action(service.confirm, args),
@@ -88,7 +93,7 @@ test("concurrent confirmations queue one job, reconcile cost, enforce ownership 
   await expect(a.action(service.playback, { id })).rejects.toThrow();
 });
 test("lost submission response never triggers another billable request", async () => {
-  const { a, t, fetch } = setup();
+  const { a, t, fetch } = await setup();
   const args = { ...input, ...(await a.action(service.quote, input)) };
   const id = await a.action(service.confirm, args);
   fetch.mockRejectedValueOnce(Error("lost"));
@@ -99,17 +104,17 @@ test("lost submission response never triggers another billable request", async (
   expect(fetch).toHaveBeenCalledTimes(3);
 });
 test("webhook rejects missing signatures", async () => {
-  const { t } = setup();
+  const { t } = await setup();
   expect(
     (await t.fetch("/hedra/webhook", { method: "POST", body: "{}" })).status,
   ).toBe(403);
 });
 test("signed callback is verified, replay-safe and only wakes an authenticated result lookup", async () => {
-  const { t, a, fetch } = setup();
-  const pair = (await crypto.subtle.generateKey("Ed25519", true, [
+  const { t, a, fetch } = await setup();
+  const pair = await crypto.subtle.generateKey("Ed25519", true, [
     "sign",
     "verify",
-  ]));
+  ]);
   vi.stubEnv(
     "HEDRA_WEBHOOK_PUBLIC_KEY",
     btoa(
@@ -158,7 +163,7 @@ test("signed callback is verified, replay-safe and only wakes an authenticated r
   expect((await a.query(service.current, input))?.job?.state).toBe("ready");
 });
 test("polling retries rate limits and recognizes expired media", async () => {
-  const { t, a, fetch } = setup();
+  const { t, a, fetch } = await setup();
   await a.action(service.confirm, {
     ...input,
     ...(await a.action(service.quote, input)),
@@ -176,3 +181,12 @@ test("polling retries rate limits and recognizes expired media", async () => {
   }
   expect((await a.query(service.current, input))?.job?.state).toBe("expired");
 });
+
+// Only unit fixtures use synthetic principals. See sessions.test.ts for component checks.
+vi.mock("@convex-dev/auth/server", () => ({
+  getAuthUserId: async (ctx: {
+    auth: {
+      getUserIdentity: () => Promise<{ tokenIdentifier: string } | null>;
+    };
+  }) => (await ctx.auth.getUserIdentity())?.tokenIdentifier ?? null,
+}));

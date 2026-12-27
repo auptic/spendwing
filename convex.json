@@ -1,16 +1,1 @@
-{
-  "$schema": "./node_modules/convex/schemas/convex.schema.json",
-  "authKit": {
-    "dev": {
-      "configure": {
-        "redirectUris": [
-          "http://localhost:5173/callback",
-          "http://127.0.0.1:5173/callback"
-        ],
-        "appHomepageUrl": "http://localhost:5173",
-        "corsOrigins": ["http://localhost:5173", "http://127.0.0.1:5173"]
-      },
-      "localEnvVars": { "VITE_WORKOS_CLIENT_ID": "${authEnv.WORKOS_CLIENT_ID}" }
-    }
-  }
-}
+{ "$schema": "./node_modules/convex/schemas/convex.schema.json" }

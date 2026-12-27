@@ -23,12 +23,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint && npm test
-      - run: npm run build
+      - run: test -n "$VITE_CONVEX_URL" && test -n "$VITE_SENTRY_DSN" && npm run build
         env:
           VITE_SENTRY_RELEASE: spendwing@${{ github.sha }}
           VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
           VITE_CONVEX_URL: ${{ vars.VITE_CONVEX_URL }}
-          VITE_WORKOS_CLIENT_ID: ${{ vars.VITE_WORKOS_CLIENT_ID }}
           SPENDWING_UPLOAD_MAPS: 'true'
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       - run: test -z "$(find dist -name '*.map' -print -quit)"
@@ -39,3 +38,10 @@ jobs:
           VITE_SENTRY_RELEASE: spendwing@${{ github.sha }}
           VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
           SEND_PROBE: 'yes'
+      # Only the public static bundle leaves CI. Maps are already in Sentry.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spendwing-cloudflare
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1

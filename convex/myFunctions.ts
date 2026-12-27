@@ -1,11 +1,12 @@
+import { getAuthUserId } from "@convex-dev/auth/server";
 import { query, mutation, type QueryCtx } from "./_generated/server";
 import { limits } from "./schema";
 import { simulate, standard } from "./engine";
 import { v } from "convex/values";
-async function owner(ctx: Pick<QueryCtx, "auth">) {
-  const identity = await ctx.auth.getUserIdentity();
+async function owner(ctx: Pick<QueryCtx, "auth" | "runQuery">) {
+  const identity = await getAuthUserId(ctx);
   if (!identity) throw Error("Sign in required");
-  return identity.tokenIdentifier;
+  return identity;
 }
 const initial = { count: 5, revision: 0, policy: standard };
 export const read = query({

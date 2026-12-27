@@ -30,13 +30,16 @@ import type { DataModel } from "./dataModel.js";
 type Env = {
   readonly CONVEX_CLOUD_URL: string;
   readonly CONVEX_SITE_URL: string;
+  readonly AUTH_GITHUB_CLIENT_ID: string;
+  readonly AUTH_GITHUB_CLIENT_SECRET: string;
   readonly HEDRA_API_KEY: string | undefined;
   readonly HEDRA_DAILY_USD: string | undefined;
   readonly HEDRA_REVIEWERS: string | undefined;
   readonly HEDRA_VOICE_ID: string | undefined;
   readonly HEDRA_WEBHOOK_PUBLIC_KEY: string | undefined;
   readonly SENTRY_DSN: string | undefined;
-  readonly WORKOS_CLIENT_ID: string | undefined;
+  readonly SENTRY_ENVIRONMENT: "development" | "production" | undefined;
+  readonly SITE_URL: string;
 };
 
 /**

@@ -37,6 +37,7 @@ export const jobState = v.union(
   ).map((x) => v.literal(x)),
 );
 export default defineSchema({
+  users: defineTable({}),
   narrations: defineTable({
     owner: v.string(),
     fingerprint: v.string(),

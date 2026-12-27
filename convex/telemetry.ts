@@ -10,7 +10,7 @@ function enabled() {
   if (!Sentry.getClient())
     Sentry.init({
       dsn: env.SENTRY_DSN,
-      environment: "development",
+      environment: env.SENTRY_ENVIRONMENT ?? "development",
       defaultIntegrations: false,
       maxBreadcrumbs: 0,
       tracesSampleRate: 1,
@@ -61,7 +61,8 @@ export const heartbeat = internalAction({
   args: {},
   handler: async (ctx): Promise<number | null> => {
     if (!enabled()) return null;
-    const monitorSlug = "spendwing-development";
+    const monitorSlug =
+      "spendwing-" + (env.SENTRY_ENVIRONMENT ?? "development");
     const start = Date.now();
     const checkInId = Sentry.captureCheckIn(
       { monitorSlug, status: "in_progress" },

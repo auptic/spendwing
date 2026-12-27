@@ -1,3 +1,4 @@
+import { getAuthUserId } from "@convex-dev/auth/server";
 import { env } from "./_generated/server";
 
 import { v } from "convex/values";
@@ -7,7 +8,6 @@ import {
   internalMutation,
   internalQuery,
   query,
-  type QueryCtx,
   type ActionCtx,
 } from "./_generated/server";
 import { internal } from "./_generated/api";
@@ -26,11 +26,14 @@ const model = "/models/elevenlabs-v3";
 const jobs = internal.narrations;
 type Input = { count: number; policy: Policy };
 type Job = Doc<"narrations">;
-async function owner(ctx: Pick<QueryCtx, "auth">) {
-  const user = await ctx.auth.getUserIdentity();
-  if (!user || !env.HEDRA_REVIEWERS?.split(",").includes(user.tokenIdentifier))
+async function owner(ctx: ActionCtx) {
+  const user: Id<"users"> | null = await ctx.runQuery(
+    internal.users.viewer,
+    {},
+  );
+  if (!user || !env.HEDRA_REVIEWERS?.split(",").includes(user))
     throw Error("Reviewer access required");
-  return user.tokenIdentifier;
+  return user;
 }
 function voice() {
   const value = env.HEDRA_VOICE_ID;
@@ -116,19 +119,17 @@ function allowance() {
 export const current = query({
   args,
   handler: async (ctx, input) => {
-    const user = await ctx.auth.getUserIdentity();
+    const user = await getAuthUserId(ctx);
     if (
       !user ||
-      !env.HEDRA_REVIEWERS?.split(",").includes(user.tokenIdentifier) ||
+      !env.HEDRA_REVIEWERS?.split(",").includes(user) ||
       !env.HEDRA_VOICE_ID
     )
       return null;
     const row = await ctx.db
       .query("narrations")
       .withIndex("by_owner_run", (q) =>
-        q
-          .eq("owner", user.tokenIdentifier)
-          .eq("fingerprint", fingerprint(input)),
+        q.eq("owner", user).eq("fingerprint", fingerprint(input)),
       )
       .unique();
     return {
