@@ -1,6 +1,11 @@
 name: Spendwing private source maps
 on:
   workflow_dispatch:
+    inputs:
+      verify:
+        type: boolean
+        description: Send one synthetic release exception to Sentry
+        default: false
 permissions:
   contents: read
 jobs:
@@ -27,3 +32,10 @@ jobs:
           SPENDWING_UPLOAD_MAPS: 'true'
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       - run: test -z "$(find dist -name '*.map' -print -quit)"
+
+      - run: node scripts/verify-release.mjs
+        if: inputs.verify
+        env:
+          VITE_SENTRY_RELEASE: spendwing@${{ github.sha }}
+          VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
+          SEND_PROBE: 'yes'
