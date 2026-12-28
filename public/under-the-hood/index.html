@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Under the hood · Spendwing</title>
+    <meta
+      name="description"
+      content="A two-minute walkthrough for judges. See how Spendwing handles a $100 budget, conflicting approvals and invoice errors."
+    />
+    <link rel="icon" href="../spendwing.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #faf8f4;
+        background:
+          radial-gradient(ellipse at 95% 0%, #411e14, transparent 52%), #0d0d0f;
+        min-height: 100vh;
+        font:
+          16px system-ui,
+          sans-serif;
+        color-scheme: dark;
+      }
+      main {
+        width: min(1120px, 90vw);
+        margin: auto;
+        padding-bottom: 36px;
+      }
+      header,
+      a,
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header {
+        justify-content: space-between;
+        padding: 22px 0;
+        border-bottom: 1px solid #ffffff20;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      header a:first-child {
+        font-size: 23px;
+        letter-spacing: -1px;
+        font-weight: 700;
+        gap: 7px;
+      }
+      h1 {
+        font-size: clamp(36px, 5vw, 66px);
+        margin: 6px 0 18px;
+        letter-spacing: -0.055em;
+        line-height: 1.1;
+      }
+      p {
+        color: #ff935f;
+        margin: 28px 0 0;
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+      video {
+        display: block;
+        background: black;
+        width: 100%;
+        aspect-ratio: 16/9;
+        max-height: 66dvh;
+        border-radius: 14px;
+        outline: 1px solid #ffffff24;
+      }
+      nav {
+        flex-wrap: wrap;
+        gap: 0 28px;
+        margin-top: 10px;
+      }
+      button {
+        font: inherit;
+        font-size: 14px;
+        background: none;
+        cursor: pointer;
+        padding: 13px 0;
+        color: inherit;
+        border: none;
+      }
+      time {
+        font-variant-numeric: tabular-nums;
+        color: #ff9366;
+        margin-right: 7px;
+      }
+      a:hover,
+      button:hover {
+        color: #ffac82;
+      }
+      :focus-visible {
+        outline: 2px solid #ff8952;
+        outline-offset: 4px;
+      }
+      @media (max-width: 620px) {
+        nav {
+          display: grid;
+          gap: 0;
+        }
+        button {
+          text-align: left;
+          border-bottom: 1px solid #ffffff18;
+        }
+        header a:first-child {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../"
+          ><img
+            src="../spendwing.svg"
+            width="30"
+            height="30"
+            alt=""
+          />Spendwing</a
+        >
+        <a href="../">← Back to app</a>
+      </header>
+      <p>For judges · 2:12</p>
+      <h1>Under the hood</h1>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        aria-label="Under the hood — A backpack for Japan"
+        poster="../under-the-hood.jpg"
+        src="../under-the-hood.mp4"
+      >
+        <track
+          kind="captions"
+          srclang="en"
+          label="English"
+          src="../under-the-hood.vtt"
+        />
+        <a href="../under-the-hood.mp4">Watch Under the hood</a>
+      </video>
+      <nav aria-label="Film chapters">
+        <button data-start="0"><time>0:00</time>Finding a backpack</button>
+        <button data-start="46"><time>0:46</time>One wallet, two tabs</button>
+        <button data-start="75">
+          <time>1:15</time>Testing invoice decisions
+        </button>
+        <button data-start="93"><time>1:33</time>Review and monitoring</button>
+      </nav>
+    </main>
+    <script>
+      const video = document.querySelector("video");
+      for (const chapter of document.querySelectorAll("[data-start]")) {
+        chapter.addEventListener("click", () => {
+          video.currentTime = Number(chapter.dataset.start);
+          video.play().catch(() => video.focus());
+        });
+      }
+    </script>
+  </body>
+</html>

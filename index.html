@@ -5,9 +5,53 @@
     <link rel="icon" type="image/svg+xml" href="/spendwing.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/src/index.css" />
-    <title>Spendwing — One wallet for faster checkout</title>
+    <title>Spendwing — A wallet for your AI agent</title>
+    <style>
+      .judge-film {
+        display: none;
+      }
+      .judge-film:has(+ #root .landing) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 6px 8px;
+        background: #201713;
+        border-bottom: 1px solid #ff87532e;
+        color: #fff8f4;
+        font:
+          600 14px "Inter Variable",
+          Arial,
+          sans-serif;
+        text-decoration: none;
+      }
+      .judge-film span {
+        color: #ff996b;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .judge-film small {
+        color: #d5c6c0;
+        font-variant-numeric: tabular-nums;
+      }
+      .judge-film:hover {
+        background: #322019;
+      }
+      .judge-film:focus-visible {
+        outline: 2px solid #ff8952;
+        outline-offset: -3px;
+      }
+    </style>
   </head>
   <body>
+    <a class="judge-film" href="%BASE_URL%under-the-hood/">
+      <span>For judges</span>
+      <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
+        <path fill="currentColor" d="M1 1v12l10-6z" />
+      </svg>
+      Under the hood <small>2:12</small>
+    </a>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

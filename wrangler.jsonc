@@ -1,11 +1,52 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "spendwing",
+  "main": "film-worker.mjs",
   "compatibility_date": "2026-12-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [
+      { "name": "SHOP_SESSIONS", "class_name": "ShopSession" },
+      { "name": "SEARCHES", "class_name": "SearchAllowance" },
+      { "name": "CARTS", "class_name": "GuestCart" },
+      { "name": "WALLETS", "class_name": "WalletSession" },
+    ],
+  },
+  "migrations": [
+    { "tag": "spendwing-wallet-v1", "new_sqlite_classes": ["WalletSession"] },
+    { "tag": "spendwing-guest-cart-v1", "new_sqlite_classes": ["GuestCart"] },
+    { "tag": "spendwing-search-v1", "new_sqlite_classes": ["SearchAllowance"] },
+    { "tag": "spendwing-shop-v1", "new_sqlite_classes": ["ShopSession"] },
+  ],
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    {
+      "name": "ASK_LIMIT",
+      "namespace_id": "47812",
+      "simple": { "limit": 12, "period": 60 },
+    },
+    {
+      "name": "SHOP_LIMIT",
+      "namespace_id": "47811",
+      "simple": { "limit": 60, "period": 60 },
+    },
+  ],
   "workers_dev": true,
   "preview_urls": false,
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/spendwing.mp4",
+      "/under-the-hood.mp4",
+      "/oauth/link/*",
+      "/oauth/shop/*",
+      "/.well-known/ucp",
+      "/api/ask",
+      "/api/offers",
+      "/api/checkout",
+      "/mcp",
+    ],
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+  },
 }

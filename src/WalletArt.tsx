@@ -79,7 +79,10 @@ export default function WalletArt() {
           stroke="#ff6b30"
           strokeWidth="8"
         />
-        <g transform="translate(175 96) rotate(17 208 130)">
+        <g
+          className="foil-card"
+          transform="translate(175 96) rotate(17 208 130)"
+        >
           <rect
             width="423"
             height="268"
@@ -93,7 +96,10 @@ export default function WalletArt() {
             <rect width="423" height="268" filter="url(#grain)" opacity=".14" />
           </g>
         </g>
-        <g transform="translate(71 97) rotate(-9 223 139)">
+        <g
+          className="wing-card"
+          transform="translate(71 97) rotate(-9 223 139)"
+        >
           <rect
             y="5"
             width="446"

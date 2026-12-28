@@ -1,0 +1,147 @@
+WEBVTT
+
+00:00:00.750 --> 00:00:05.639
+I'm traveling to Japan and I need a
+backpack I can carry all day.
+
+00:00:05.639 --> 00:00:07.550
+I've got $100.
+
+00:00:07.550 --> 00:00:10.439
+I’d love an AI agent to do the shopping.
+
+00:00:10.439 --> 00:00:14.083
+But what exactly am I giving it permission
+to do?
+
+00:00:14.083 --> 00:00:16.083
+That's why I built Spendwing.
+
+00:00:16.083 --> 00:00:18.217
+I start with a simple request.
+
+00:00:18.217 --> 00:00:21.372
+Find me a travel backpack under $100.
+
+00:00:21.372 --> 00:00:23.906
+Then I say, show me black ones.
+
+00:00:23.906 --> 00:00:27.106
+Cloudflare Workers AI figures out what
+changed.
+
+00:00:27.106 --> 00:00:28.261
+Black is new.
+
+00:00:28.261 --> 00:00:30.039
+My budget stays the same.
+
+00:00:30.039 --> 00:00:32.528
+Shopify gives us the store listings.
+
+00:00:32.528 --> 00:00:36.706
+That matters because the black bag might
+cost more than the blue one.
+
+00:00:36.706 --> 00:00:42.794
+Before sending me to checkout, Spendwing
+checks the seller, the exact bag, and its
+price again.
+
+00:00:42.794 --> 00:00:46.483
+I see the final total at the store and I
+decide whether to pay.
+
+00:00:46.483 --> 00:00:49.239
+Now imagine I have two tabs open.
+
+00:00:49.239 --> 00:00:51.639
+Both show the same $100.
+
+00:00:51.639 --> 00:00:55.594
+What stops me from approving two requests
+against that same money?
+
+00:00:55.594 --> 00:00:58.528
+You can see the answer in the demo wallet.
+
+00:00:58.528 --> 00:01:01.106
+Convex keeps a shared record for my
+account.
+
+00:01:01.106 --> 00:01:02.794
+Each change gets a number.
+
+00:01:02.839 --> 00:01:06.883
+If both tabs start at 7, the first save
+moves us to 8.
+
+00:01:06.883 --> 00:01:09.950
+The other tab is still trying to spend
+from 7.
+
+00:01:09.950 --> 00:01:11.639
+Convex stops it.
+
+00:01:11.639 --> 00:01:13.817
+That catches an old balance.
+
+00:01:13.817 --> 00:01:15.594
+What about a bad decision?
+
+00:01:15.594 --> 00:01:18.394
+We built a separate invoice lab to find
+out.
+
+00:01:18.394 --> 00:01:23.817
+A rule that matches invoices to orders
+gets 99 out of 100 examples right.
+
+00:01:23.817 --> 00:01:28.794
+Give every invoice 10 extra points and 9
+mismatches suddenly pass.
+
+00:01:28.794 --> 00:01:33.017
+That's why we test thousands of variations
+with Mastra and Python.
+
+00:01:33.017 --> 00:01:36.483
+Hedra can suggest 6 more tricky cases for
+a reviewer.
+
+00:01:36.483 --> 00:01:39.906
+We can also turn the results into a spoken
+briefing.
+
+00:01:39.906 --> 00:01:42.972
+Convex checks the price of that recording
+before it starts.
+
+00:01:42.972 --> 00:01:45.817
+And follows the job even if I close the
+tab.
+
+00:01:45.817 --> 00:01:50.039
+If the briefing goes quiet, Sentry helps
+us see where it got stuck.
+
+00:01:50.039 --> 00:01:54.528
+Every 5 minutes, we also run a familiar
+set of invoices in development.
+
+00:01:54.528 --> 00:01:59.372
+We know the right answers, so we can catch
+a change before someone has to report it.
+
+00:01:59.372 --> 00:02:00.483
+Back to my trip.
+
+00:02:00.483 --> 00:02:02.394
+I wanted help finding a bag.
+
+00:02:02.394 --> 00:02:05.328
+I still wanted the last word on what I
+spent.
+
+00:02:05.328 --> 00:02:07.994
+And now, I've got a whole city to explore.

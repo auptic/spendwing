@@ -1,0 +1,229 @@
+.landing dialog.ask[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(510px, 95%);
+  max-height: 90dvh;
+  padding: 22px;
+  gap: 14px;
+}
+.landing .ask .flex > div {
+  display: flex;
+}
+.landing .ask .flex button {
+  padding: 8px;
+}
+.ask .conversation {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  overflow-wrap: anywhere;
+}
+.landing .ask h2 {
+  display: block;
+  font-size: clamp(23px, 5vw, 30px);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+}
+.landing .ask p {
+  display: block;
+  margin: 6px 0;
+  font-size: 15px;
+}
+.ask .ask-icon {
+  display: inline-flex;
+  padding: 12px;
+  border-radius: 16px;
+  background: #ffddca;
+  color: #a63809;
+}
+.ask .suggestions {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+}
+.landing .ask .suggestions button {
+  border: 1px solid #d6d4cb;
+  border-radius: 14px;
+  text-align: left;
+  justify-content: space-between;
+  padding: 13px;
+  background: white;
+}
+.ask svg {
+  flex-shrink: 0;
+}
+.landing .ask form {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #c9c7bd;
+  border-radius: 24px;
+  background: white;
+  padding: 6px 6px 6px 16px;
+}
+.ask form:focus-within {
+  outline: 2px solid #fa5018;
+}
+.landing .ask form input {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  background: transparent;
+  border: none;
+  color: #181815;
+  outline: none;
+}
+.landing .ask form button {
+  padding: 10px;
+}
+.ask .bubble {
+  margin: 14px 0 12px auto;
+  background: #242420;
+  color: white;
+  border-radius: 18px 18px 4px 18px;
+  width: fit-content;
+  max-width: 88%;
+  padding: 11px 15px;
+  font-size: 15px;
+}
+.ask .reply {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.ask .reply svg {
+  margin-top: 9px;
+  color: #d7490d;
+}
+.landing .ask .reply p {
+  color: #292921;
+}
+.landing .ask small {
+  font-size: 12px;
+}
+.landing .ask small a {
+  text-decoration: underline;
+}
+.landing .ask a.full {
+  border-radius: 24px;
+}
+@media (max-width: 430px) {
+  .landing dialog.ask[open] {
+    padding: 15px;
+    gap: 10px;
+  }
+}
+.landing .ask .result-card {
+  background: white;
+  gap: 10px;
+  padding: 12px;
+}
+.ask .result-card img {
+  width: 62px;
+  height: 68px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.ask .result-copy {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.ask .review-photo {
+  display: block;
+  width: 100%;
+  height: 146px;
+  object-fit: contain;
+  background: white;
+  margin: 12px 0;
+  border-radius: 10px;
+}
+@media (max-width: 420px) {
+  .ask .result-card img {
+    width: 48px;
+    height: 56px;
+  }
+  .landing .ask .result-card {
+    gap: 8px;
+    padding: 9px;
+  }
+}
+.landing .ask .trial {
+  border: 1px solid #cecac2;
+  margin-top: 10px;
+}
+.landing .ask .pay-review {
+  padding: 16px;
+  background: #fff7eb;
+  border-radius: 16px;
+  margin: 10px 0;
+}
+.landing .ask .pay-review fieldset {
+  padding: 10px 0;
+  border: 0;
+  margin: 10px 0;
+  min-width: 0;
+}
+.landing .ask .pay-review label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  background: white;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+.landing .ask .pay-review input {
+  width: 18px;
+  height: 18px;
+  accent-color: #222;
+}
+.landing .ask form.shop-connect {
+  padding: 0;
+  border: 0;
+  background: none;
+  display: block;
+}
+.landing .ask form.shop-connect button {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  padding: 12px;
+}
+.landing .ask .buy-intro {
+  margin: 16px 0;
+  border: 1px solid var(--rim);
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 14px;
+}
+.landing .ask .buy-intro p {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+.landing .ask .buy-intro summary {
+  cursor: pointer;
+  color: var(--copper);
+  font-weight: 600;
+}
+.landing .ask .buy-intro[open] summary {
+  margin-bottom: 12px;
+}
+.landing .ask .buy-intro input {
+  display: block;
+  width: 100%;
+  background: #18181b;
+  border: 1px solid var(--rim);
+  border-radius: 12px;
+  color: white;
+  padding: 10px;
+  margin: 6px 0;
+  font-size: 16px;
+}
+.landing .ask .buy-intro a.full {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}

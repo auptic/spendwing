@@ -10,7 +10,7 @@
     "lint": "npm run typecheck && eslint .  --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "review": "node --env-file-if-exists=.env.local --env-file-if-exists=.env.operator.local scripts/review.mjs",
-    "test": "vitest run",
+    "test": "vitest run --exclude \"**/spendwing-checkout/link.test.mjs\" && node --test .agents/skills/spendwing-checkout/link.test.mjs",
     "build:guest": "VITE_WORKOS_CLIENT_ID='' VITE_CONVEX_URL='' VITE_SENTRY_DSN='' VITE_SENTRY_RELEASE='' npm run build -- --base=/spendwing/ && mkdir -p dist/lab && cp dist/index.html dist/lab/index.html"
   },
   "dependencies": {
@@ -24,11 +24,13 @@
     "@sentry/node": "^11.29.0",
     "@sentry/react": "^11.29.0",
     "@sentry/vite-plugin": "^11.29.0",
+    "@stripe/link-sdk": "3.3.1",
     "@workos-inc/authkit-react": "^0.16.3",
     "convex": "^1.52.0",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
     "stripe": "^23.4.0"
   },
   "devDependencies": {

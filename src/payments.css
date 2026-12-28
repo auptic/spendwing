@@ -1,0 +1,336 @@
+/* The wallet, purchase review and store handoff share a graphite surface. */
+.landing .wallet-view {
+  --rim: #ffffff24;
+  --copper: #ff9966;
+  --panel: #ffffff0a;
+  font-variant-numeric: tabular-nums;
+}
+.landing .wallet-view .pay-back {
+  font-size: 13px;
+  color: var(--copper);
+  gap: 5px;
+}
+.landing .wallet-view .pay-modes,
+.landing .wallet-view .shop-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: #080809;
+  border: 1px solid var(--rim);
+  border-radius: 16px;
+  margin: 16px 0 10px;
+}
+.landing .wallet-view .pay-modes button,
+.landing .wallet-view .shop-switch a {
+  padding: 11px 0;
+  color: #bbbcc3;
+  border-radius: 12px;
+  gap: 6px;
+  font-size: 14px;
+}
+.landing .wallet-view .pay-modes button[aria-pressed="true"],
+.landing .wallet-view .shop-switch a[aria-current] {
+  background: linear-gradient(#3a393d, #27272a);
+  box-shadow:
+    inset 0 1px #ffffff30,
+    0 2px 6px #0005;
+  color: white;
+}
+.pay-modes [aria-pressed="true"] svg,
+.wallet-view .details svg,
+.wallet-view .store svg {
+  color: var(--copper);
+}
+.landing .wallet-view .pay-spread .line {
+  border: 0;
+  padding: 4px 0 12px;
+}
+.landing .wallet-view .pay-spread select,
+.landing .wallet-view .shop-fields :is(select, input) {
+  color: #fff;
+  background: #262629;
+  border: 1px solid var(--rim);
+  font-size: 16px;
+}
+.landing .wallet-view .pay-spread .field select {
+  padding: 12px;
+}
+.landing .wallet-view .budget-options {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  font-size: 14px;
+  margin-top: 16px;
+}
+.budget-options > span {
+  grid-column: 1/-1;
+  margin-bottom: 2px;
+}
+.landing .wallet-view .budget-options button {
+  padding: 12px 0;
+  background: var(--panel);
+  border: 1px solid var(--rim);
+  border-radius: 12px;
+}
+.landing .wallet-view .budget-options button[aria-pressed="true"],
+.landing .wallet-view.shop .quote.winner,
+.landing .wallet-view.ask .pay-review label:has(:checked) {
+  background: #ff63251a;
+  border-color: #ff763a;
+  color: #ffb38a;
+}
+.budget-preview,
+.wallet-view .reason {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #ffc09d;
+  margin: 14px 0;
+}
+.wallet-view .reason {
+  background: #ff713314;
+}
+.budget-preview svg,
+.wallet-view .reason svg {
+  flex: none;
+}
+.landing .wallet-view .product,
+.landing .wallet-view .receipt {
+  background: linear-gradient(120deg, #2d2d31, #1e1e21);
+  border: 1px solid var(--rim);
+  border-radius: 18px;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+.landing .wallet-view .product svg,
+.wallet-view .ask-icon {
+  background: #ff712921;
+  color: var(--copper);
+  flex-shrink: 0;
+}
+.landing .wallet-view .amount {
+  margin-bottom: 4px;
+  font-weight: 570;
+  letter-spacing: -0.065em;
+}
+.wallet-view .pay-seal {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: #ffa880;
+  background: #ff712921;
+  margin: 18px 0;
+}
+.wallet-view .pay-seal.paid {
+  color: #87e9bd;
+  background: #78ffc818;
+}
+.wallet-view .pay-seal svg {
+  width: 26px;
+  height: 26px;
+}
+.wallet-view .grant-value {
+  display: block;
+  color: var(--copper);
+  font-size: 20px;
+  letter-spacing: -0.035em;
+}
+.wallet-view .receipt small {
+  display: block;
+  border-top: 1px dashed var(--rim);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.landing .wallet-view .after-payment {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+}
+.landing .wallet-view .store {
+  padding: 13px 14px;
+  background: var(--panel);
+}
+.landing .wallet-view .dark.full {
+  box-shadow:
+    inset 0 1px #ffbe92,
+    0 6px 21px #ff5c1914;
+  min-height: 46px;
+  border-radius: 24px;
+}
+.landing .wallet-view .dark.full:disabled {
+  box-shadow: none;
+  filter: saturate(0.45);
+}
+.landing .wallet-view .full:not(.dark) {
+  border: 1px solid var(--rim);
+}
+.landing dialog.wallet-view.shop {
+  width: min(510px, 95%);
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+.landing .wallet-view.shop p.demo {
+  color: #ffb793;
+}
+.landing .wallet-view.shop .quote,
+.landing
+  .wallet-view.ask
+  :is(.suggestions button, form:not(.shop-connect), .pay-review label) {
+  color: white;
+  background: #252529;
+  border: 1px solid var(--rim);
+}
+.landing .wallet-view.shop .quote.winner {
+  border-color: #ff743a;
+  background: #ff642314;
+}
+.landing .wallet-view.shop .quote :is(p, span span),
+.landing .wallet-view.ask .reply p {
+  color: #c9c9d1;
+}
+.landing .wallet-view.ask .reply svg {
+  color: var(--copper);
+}
+.landing .wallet-view.ask form input {
+  color: #fff;
+  background: none;
+  border: 0;
+}
+.landing .wallet-view.ask .bubble {
+  background: #38383c;
+}
+.landing .wallet-view.ask .pay-review {
+  background: #19191c;
+  border: 1px solid var(--rim);
+}
+.landing .wallet-view.ask .pay-review input {
+  accent-color: var(--accent);
+}
+.landing .wallet-view.ask .result-card img {
+  background: white;
+}
+.landing .wallet-view.shop .under {
+  color: var(--copper);
+}
+@media (max-width: 760px) {
+  .pay-spread .sleeve {
+    width: min(76%, 196px);
+  }
+  .landing dialog.wallet-view.shop {
+    padding: 16px;
+  }
+  .landing .wallet-view .pay-spread .field {
+    margin-top: 2px;
+  }
+  .landing .wallet-view .pay-spread .pay-modes {
+    margin: 10px 0 6px;
+  }
+  .landing .wallet-view .pay-spread .line {
+    padding-bottom: 6px;
+  }
+  .landing .wallet-view .pay-spread h2 {
+    margin-top: 5px;
+  }
+  .landing .wallet-view .budget-options {
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .landing .wallet-view .budget-preview {
+    margin: 10px 0;
+  }
+  .pay-spread .card-reverse {
+    font-size: 10px;
+  }
+  .pay-spread .card-reverse span {
+    margin-bottom: 2cqw;
+  }
+  .pay-spread .card-face .card-id {
+    font-size: 4.7cqw;
+    bottom: 11cqw;
+  }
+  .pay-spread .card-value:has(span) {
+    font-size: 11cqw;
+  }
+  .pay-spread .card-face .card-value {
+    margin-top: 3cqw;
+  }
+  .pay-spread .card-value span {
+    font-size: 5.2cqw;
+  }
+  .pay-spread .card-brand {
+    font-size: 5.4cqw;
+  }
+  @media (max-width: 370px) {
+    .landing .wallet-view .budget-options {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .landing .wallet-view .pay-modes button {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wallet-view .pay-step,
+  .wallet-view .pay-review,
+  .wallet-view .receipt,
+  .wallet-view .quote,
+  .wallet-view .budget-preview span,
+  .wallet-view .card-value,
+  .wallet-view .grant-value {
+    animation: pay-arrive 0.32s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  }
+  .wallet-view .pay-seal {
+    animation: pay-pop 0.48s cubic-bezier(0.17, 0.92, 0.26, 1.48) both;
+  }
+  .wallet-view .pay-seal.paid svg path {
+    stroke-dasharray: 32;
+    animation: pay-check 0.45s 0.12s ease-out backwards;
+  }
+  .landing
+    .wallet-view
+    :is(.full, .store, .quote, .budget-options button, .pay-modes button) {
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  @media (hover: hover) {
+    .landing .wallet-view :is(.store, .quote, .full):enabled:hover {
+      transform: translateY(-2px);
+      border-color: #ff955877;
+    }
+  }
+  .landing
+    .wallet-view
+    :is(
+      .full,
+      .store,
+      .quote,
+      .budget-options button,
+      .pay-modes button
+    ):enabled:active {
+    transform: scale(0.975);
+  }
+}
+@keyframes pay-arrive {
+  from {
+    opacity: 0;
+    translate: 0 9px;
+  }
+}
+@keyframes pay-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}
+@keyframes pay-check {
+  from {
+    stroke-dashoffset: 32;
+  }
+}

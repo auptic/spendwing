@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import {
-  CirclePlay,
+  Play,
+  BadgeCheck,
   X,
   ArrowRight,
   ArrowUpRight,
@@ -8,9 +9,9 @@ import {
   Copy,
   Download,
   Terminal,
-  Wallet as Icon,
+  ShoppingBag as Icon,
   SlidersHorizontal,
-  Repeat2,
+  ReceiptText,
 } from "lucide-react";
 import WalletArt from "./WalletArt";
 import { Brand } from "./Brand";
@@ -19,13 +20,16 @@ import type { SKU } from "./wallet";
 import "@fontsource-variable/inter";
 import "./home.css";
 import "./checkout.css";
+import { Ask } from "./Ask";
+import { Shopping } from "./Shopping";
+import "./payments.css";
 function Skills() {
   const [agent, choose] = useState("OpenAI Codex");
   const [copied, set] = useState(false);
   const folder =
     agent === "OpenAI Codex" ? ".agents/skills/" : ".claude/skills/";
   const prompt =
-    "Use the spendwing-checkout skill to preview $12 of sandbox compute. Show me the review link.";
+    "Use spendwing-checkout to find noise-canceling headphones within $100 at JLab and Skullcandy. Compare the cheapest at each store and give me the Spendwing review link for the best deal. Don’t pay.";
   return (
     <section id="skills" className="skills">
       <div className="bound skillgrid">
@@ -33,12 +37,48 @@ function Skills() {
           <div className="eyebrow">
             <Terminal size={17} /> Agent skills
           </div>
-          <h2>Bring your agent.</h2>
+          <h2>Connect your agent.</h2>
           <p>
-            Download the skill and unzip it in your project’s{" "}
-            <code>{folder}</code> folder. Open {agent} in the project and try
-            the prompt.
+            Unzip the skill into <code>{folder}</code> in your project. Open{" "}
+            {agent} to compare live offers. No Stripe login is needed.
           </p>
+          <details className="link-setup">
+            <summary>Connect an MCP agent</summary>
+            <p>
+              Add this remote server to a compatible agent using Streamable
+              HTTP. Ask it to use compare_offers. Choose one offer, then ask it
+              to run prepare_checkout and return your private review link.
+            </p>
+            <code>https://spendwing.joshwilliams-research.workers.dev/mcp</code>
+          </details>
+          <details className="link-setup">
+            <summary>Optional Stripe Link setup</summary>
+            <p>
+              In the extracted spendwing-checkout folder, run these commands
+              with Node 24. Approve the device directly in Link.
+            </p>
+            <code>npm ci --ignore-scripts</code>
+            <code>node scripts/link.mjs connect</code>
+            <code>node scripts/link.mjs check</code>
+            <p>
+              The last command searches for headphones to check live catalog
+              access. It won’t start checkout. If access is unconfirmed, use the
+              store links in the shopping comparison.
+            </p>
+            <p>
+              In-agent checkout requires a Stripe gateway invitation. Set a
+              total budget for one order, including shipping and tax. Approve in
+              Link, or use a funded Link balance with an eligible app and
+              approval policy.
+            </p>
+            <a
+              href="https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet/ucp-checkout"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Stripe access requirements <ArrowUpRight size={14} />
+            </a>
+          </details>
           <a
             className="under"
             href={import.meta.env.BASE_URL + "spendwing-checkout.zip"}
@@ -68,7 +108,7 @@ function Skills() {
             {prompt}
           </div>
           <div className="flex">
-            <small>Node 22+ · Local demo</small>
+            <small>Shopify · Node 22+</small>
             <button
               onClick={() => {
                 void navigator.clipboard
@@ -102,7 +142,8 @@ function ProductFilm() {
           });
         }}
       >
-        <CirclePlay size={21} /> Watch the film
+        <Play fill="currentColor" size={16} /> Watch the film{" "}
+        <span aria-hidden="true">0:44</span>
       </button>
       <dialog
         className="product-film"
@@ -156,96 +197,158 @@ export default function Home() {
     (location.hash = "checkout/notebook/" + crypto.randomUUID());
   return (
     <div className="landing" id="home">
-      <div className="bound">
-        <div className="top">
-          <a href="#home" className="brand">
-            <Brand />
-          </a>
-          <div className="links">
-            <a href="#how">How it works</a>
-            <a href="#skills">Agent skills</a>
-            <a href="#agents">Agent payments</a>
-          </div>
-          <button className="dark" onClick={() => (location.hash = "wallet")}>
-            Open wallet <ArrowUpRight size={16} />
-          </button>
-        </div>
-        <div className="hero">
-          <div className="intro">
-            <div className="eyebrow">
-              <i /> Interactive sandbox
+      <div className="stage">
+        <div className="bound">
+          <div className="top">
+            <a href="#home" className="brand">
+              <Brand />
+            </a>
+            <div className="links">
+              <a href="#how">How it works</a>
+              <a href="#skills">Agent skills</a>
+              <a href="#agents">Agent payments</a>
             </div>
-            <h1>
-              Save once.
-              <br />
-              Pay faster<span>.</span>
-            </h1>
-            <p>
-              Save your payment and shipping details in one wallet. Check out in
-              a click or give your AI agent a budget to spend.
-            </p>
-            <div className="actions">
-              <button className="dark" onClick={start}>
-                Try checkout <ArrowRight size={18} />
-              </button>
-              <a href="#agents">
-                <Terminal size={18} />
-                Try agent pay
+            <button
+              className="open-wallet"
+              onClick={() => (location.hash = "wallet")}
+            >
+              Open wallet <ArrowUpRight size={16} />
+            </button>
+          </div>
+          <div className="hero">
+            <div className="intro">
+              <div className="eyebrow">
+                <i /> Agent payments
+              </div>
+              <h1>
+                Give your AI
+                <br />
+                agent a <span>wallet.</span>
+              </h1>
+              <p>
+                Tell your AI agent what to buy and how much it can spend. It can
+                place the order and pay for you.
+              </p>
+              <div className="actions">
+                <a
+                  href={
+                    import.meta.env.BASE_URL === "/"
+                      ? "#ask"
+                      : "https://spendwing.joshwilliams-research.workers.dev/#ask"
+                  }
+                >
+                  Buy for me <ArrowRight size={18} />
+                </a>
+                <ProductFilm />
+              </div>
+            </div>
+            <div className="visual">
+              <svg className="rays" viewBox="0 0 1000 720" aria-hidden="true">
+                <defs>
+                  <linearGradient id="copper">
+                    <stop stopColor="#ff5925" stopOpacity="0" />
+                    <stop offset=".54" stopColor="#ff5925" />
+                    <stop offset=".75" stopColor="#ffa660" />
+                    <stop offset="1" stopColor="#fd500f" />
+                  </linearGradient>
+                </defs>
+                {Array.from({ length: 42 }, (_, i) => (
+                  <path
+                    key={i}
+                    d={`M0 ${602 + i * 3} C 410 ${710 - i * 10} 645 ${287 + i * 11} 1010 ${i * 6 - 120}`}
+                    fill="none"
+                    stroke="url(#copper)"
+                    strokeWidth=".85"
+                    opacity={0.6 - i * 0.013}
+                  />
+                ))}
+              </svg>
+              <a
+                className="hero-wallet"
+                href="#wallet"
+                aria-label="Open demo wallet"
+              >
+                <WalletArt />
               </a>
+              <div className="order-preview" aria-label="Example from the film">
+                <img
+                  src={import.meta.env.BASE_URL + "headphones.webp"}
+                  alt=""
+                  width="52"
+                  height="52"
+                />
+                <div>
+                  Headphones{" "}
+                  <span>
+                    <BadgeCheck size={15} /> Demo purchase
+                  </span>
+                </div>
+                <div>
+                  $89.00<span>of $100</span>
+                </div>
+              </div>
             </div>
-            <ProductFilm />
-          </div>
-          <div className="visual">
-            <WalletArt />
           </div>
         </div>
       </div>
-
       <section className="bound how" id="how">
         <div className="eyebrow">How it works</div>
-        <h2>One wallet across stores.</h2>
+        <h2>You set the limit. Your agent buys.</h2>
         <div className="steps">
-          {[
+          {(
             [
-              Icon,
-              "Save your details",
-              "Choose a sample card or bank account and shipping address. Try the demo without entering personal details.",
-            ],
-            [
-              SlidersHorizontal,
-              "Check out",
-              "Your wallet fills in the details at each sample store. Review your order and pay with one click.",
-            ],
-            [
-              Repeat2,
-              "Stay in control",
-              "Review receipts, switch your default card, and set limits for agent requests. Cancel a budget whenever you like.",
-            ],
-          ].map(([Symbol, title, body]) => {
-            const Glyph = Symbol as typeof Icon;
-            return (
-              <div key={String(title)}>
-                <Glyph />
-                <h3>{String(title)}</h3>
-                <p>{String(body)}</p>
-              </div>
-            );
-          })}
+              [
+                Icon,
+                "Choose a purchase",
+                "Ask for a product, size or color. Compare listings across Shopify stores and check the exact variant.",
+                "Audio deals",
+                "#shop",
+              ],
+              [
+                SlidersHorizontal,
+                "Set a limit",
+                "Set your budget in dollars. Before your agent pays, it checks the full total, including tax and shipping.",
+                "Try agent pay",
+                "#agents",
+              ],
+              [
+                ReceiptText,
+                "Buy for me",
+                "With your permission, Spendwing places the order and shows your receipt. If the store needs you to finish checkout, you’ll get a link.",
+                "Practice an agent purchase",
+                import.meta.env.BASE_URL === "/"
+                  ? "#order"
+                  : "https://spendwing.joshwilliams-research.workers.dev/#order",
+              ],
+            ] as const
+          ).map(([Glyph, title, body, label, href]) => (
+            <div key={title}>
+              <Glyph />
+              <h3>{title}</h3>
+              <p>{body}</p>
+              <a className="under" href={href}>
+                {label} <ArrowUpRight size={16} />
+              </a>
+            </div>
+          ))}
         </div>
-        <button
-          className="under"
-          onClick={() =>
-            (location.hash = "checkout/coffee/" + crypto.randomUUID())
-          }
-        >
-          Try a second store <ArrowUpRight size={17} />
-        </button>
       </section>
       <Skills />
       <div className="bound end">
         <a href="#home" className="brand">
           <Brand />
         </a>
+        <button className="under" onClick={start}>
+          Try checkout
+        </button>
+        <button
+          className="under"
+          onClick={() =>
+            (location.hash = "checkout/coffee/" + crypto.randomUUID())
+          }
+        >
+          Try a second store
+        </button>
         <a
           className="under"
           href={
@@ -254,8 +357,25 @@ export default function Home() {
         >
           Invoice lab
         </a>
-        <small>Build Break · Simulated payments only</small>
+        <small>Build Break · Guest checkout paid at the store</small>
       </div>
+      {hash === "#ask" && <Ask />}
+      {(hash === "#order" ||
+        /^#purchase(?:\?link=(?:failed|cancelled))?$/.test(hash) ||
+        hash === "#trip" ||
+        /^#shop(?:\?|$)/.test(hash)) && (
+        <Shopping
+          order={
+            hash.startsWith("#purchase")
+              ? "#purchase"
+              : hash === "#order"
+                ? hash
+                : undefined
+          }
+          key={hash}
+          live={hash !== "#trip"}
+        />
+      )}
       {(hash === "#wallet" || hash === "#agents") && (
         <Checkout key={hash} id={hash.slice(1)} sku="compute" />
       )}
