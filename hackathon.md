@@ -2,18 +2,18 @@
 
 - **Project:** Spendwing
 - **Event:** Build Break
-- **What it does:** A sandbox wallet reuses saved details across two sample stores and supports agent purchase approvals and budgets.
+- **What it does:** Spendwing helps shoppers compare products under a budget, practice approving an agent purchase and review invoice decisions in a Convex-backed lab.
 - **Live app:** https://spendwing.joshwilliams-research.workers.dev/
 - **Repo:** https://github.com/auptic/spendwing
-- **Frontend:** Cloudflare Workers Static Assets and a separate GitHub Pages guest demo
+- **Frontend:** Other
 - **Convex deployment:** https://trustworthy-ant-619.convex.cloud
-- **Components:** @convex-dev/auth (auth, authGithub)
+- **Components:** @convex-dev/auth
 - **Partner stack:** convex, workos, daytona, treg, composio, mastra, sentry, hedra
 - **Convex features:** schema, indexes, realtime queries, mutations, actions, scheduled jobs, HTTP actions
-- **Auth:** Convex Auth with GitHub in production, WorkOS only in the existing development instance
-- **AI models:** kimi-k3, glm-5.3 and elevenlabs-v3 (optional through Hedra)
+- **Auth:** Convex Auth
+- **AI models:** @cf/meta/llama-3.3-70b-instruct-fp8-fast (Workers AI), kimi-k3, glm-5.3 and elevenlabs-v3 (optional through Hedra)
 - **Started:** 2026-12-27T19:53:35Z
-- **Last updated:** 2026-12-27T23:01:17Z
+- **Last updated:** 2026-12-28T07:15:55Z
 
 ## Partner evidence
 
@@ -74,3 +74,9 @@ Verified one [private release test](https://github.com/auptic/spendwing/actions/
 ### 2026-12-27 - Captioned demo and judge walkthrough
 Added a captioned film to the [guest demo](https://auptic.github.io/spendwing/) (`src/Home.tsx`, `public/spendwing.vtt`) and a [two-minute invoice walkthrough](STACK_SHOWCASE.md).
 All 33 tests, lint and the guest build passed on Node 24. The local Python replay verified 2,121 scenarios.
+
+### 2026-12-28 - 6efabda
+Added [Ask Spendwing](https://spendwing.joshwilliams-research.workers.dev/#ask) on Cloudflare Workers. Shoppers can refine a Shopify search, compare offers and prepare an unpaid checkout after a price and variant recheck (`src/Ask.tsx`, `concierge.mjs`, `shop-catalog.mjs`).
+Added [practice orders](https://spendwing.joshwilliams-research.workers.dev/#order) that check the full total against a spending limit. Live Shop Pay and Link purchases require separate provider approval and configuration (`practice.mjs`, `shop-pay.mjs`, `hosted-order.mjs`).
+Published a [captioned judge walkthrough](https://spendwing.joshwilliams-research.workers.dev/under-the-hood/) covering budgets, conflicting approvals and the invoice lab (`public/under-the-hood/index.html`).
+All 92 automated tests passed on Node 24. Lint, type checking and the production frontend build passed.
